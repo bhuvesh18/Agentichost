@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 
 # --- Request Models ---
 class AnalysisRequest(BaseModel):
@@ -26,7 +26,11 @@ class GradingBreakdown:
 
 class AnalysisResponse(BaseModel):
     run_id: str
-    # Note: Grading/Results are dataclasses, Pydantic handles them if configured, 
-    # but for simple JSON response we might just return the report content.
     report_content: str
     status: str
+    grading: Optional[Dict[str, float]] = None
+    results: Optional[List[Dict[str, Any]]] = None
+    
+    class Config:
+        # Allow dataclass conversion
+        arbitrary_types_allowed = True

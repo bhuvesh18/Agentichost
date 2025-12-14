@@ -1,12 +1,14 @@
 from pydantic import BaseModel
+from typing import Dict, Any
 
-# Input Schema
 class AgentRequest(BaseModel):
     query: str
     complexity: int | None = 2
 
-# Output Schema
 class AgentResponse(BaseModel):
     agent_id: str
     analysis: str
     recommendation: str
+    # New fields for frontend charts
+    grading: Dict[str, float] 
+    visual_data: Dict[str, Any]

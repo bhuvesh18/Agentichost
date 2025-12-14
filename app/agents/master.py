@@ -46,11 +46,16 @@ class MasterAgent:
 
         # 5. (Optional) Persist to DB or enqueue for PDF conversion here
 
-        # 6. Return a full response
+        # 6. Convert dataclasses to dicts for Pydantic serialization
+        from dataclasses import asdict
+        grading_dict = asdict(grading) if grading else None
+        results_dict = [asdict(r) for r in agent_results] if agent_results else None
+        
+        # 7. Return a full response
         return AnalysisResponse(
             run_id=run_id,
-            grading=grading,
-            results=agent_results,
+            grading=grading_dict,
+            results=results_dict,
             report_content=report_content,
             status="COMPLETED",
         )
