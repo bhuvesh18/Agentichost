@@ -1,0 +1,12 @@
+fastapi==0.124.0
+uvicorn==0.38.0
+python-dotenv==1.2.1
+pydantic==2.12.5
+# Gemini: one of these is enough. Legacy is smaller/faster to download (use if pip times out on google-genai).
+google-generativeai>=0.3.0
+# Optional (new SDK, no deprecation warning): pip install google-genai
+fpdf2>=2.7.0
+python-pptx>=0.6.21
+requests>=2.31.0
+groq>=0.4.0
+
